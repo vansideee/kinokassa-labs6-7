@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Кинокасса — ЛР6а, 6б и 7</title>
+		<link rel="stylesheet" href="styles.css">
+		<script src="model.js" defer></script>
+		<script src="data.js" defer></script>
+		<script src="view.js" defer></script>
+		<script src="script.js" defer></script>
+	</head>
+	<body>
+		<header>
+			<h1>АИС «Кинокасса»</h1>
+			<p id="user"></p>
+			<nav>
+				<button id="home-button">Афиша</button>
+				<button id="login-button">Войти</button>
+				<button id="logout-button" hidden>Выйти</button>
+				<button id="add-button" hidden>Добавить сеанс</button>
+			</nav>
+		</header>
+		<main>
+			<p id="message" role="status"></p>
+			<section id="list-screen">
+				<h2>Афиша</h2>
+				<form id="filter-form">
+					<label>Фильм <input name="film" type="search"></label>
+					<label>Кинотеатр <input name="cinema"></label>
+					<label>Дата от <input name="from" type="date"></label>
+					<label>Дата до <input name="to" type="date"></label>
+					<label>Фильтр по полю <select name="field" id="field"></select></label>
+					<label>Значение <input name="value"></label>
+					<p>Для акции: true или false. Для даты: например 2027-01-01T19:00.</p>
+					<label>Сортировка <select name="sortBy" id="sortBy"></select></label>
+					<label>Порядок <select name="order"><option value="asc">По возрастанию</option><option value="desc">По убыванию</option></select></label>
+					<button>Применить</button>
+					<button type="button" id="reset-button">Сбросить</button>
+				</form>
+				<p id="count"></p>
+				<div id="sessions"></div>
+				<button id="more-button">Следующие 10</button>
+			</section>
+			<section id="login-screen" hidden>
+				<h2>Вход</h2>
+				<p>Учебный вход: kassir@kino.test, пароль 1234. Настоящего сервера авторизации нет.</p>
+				<form id="login-form">
+					<label>Email <input name="username" type="email" required></label>
+					<label>Пароль <input name="password" type="password" required></label>
+					<button>Войти</button>
+				</form>
+			</section>
+			<section id="edit-screen" hidden>
+				<h2 id="edit-title"></h2>
+				<form id="edit-form">
+					<label>Описание <input name="description" maxlength="199" required></label>
+					<label>Фильм <input name="film" required></label>
+					<label>Кинотеатр <input name="cinema" required></label>
+					<label>Зал <input name="hall" type="number" min="1" required></label>
+					<label>Начало <input name="startTime" type="datetime-local" required></label>
+					<label>Длительность, минут <input name="duration" type="number" min="1" value="120" required></label>
+					<label>Цена, BYN <input name="price" type="number" min="0.01" step="0.01" required></label>
+					<label>Фото, необязательно <input name="photoLink" type="url"></label>
+					<label>Акция <input name="promotional" type="checkbox"></label>
+					<p>Сеансы одного зала одного кинотеатра не должны пересекаться.</p>
+					<button>Сохранить</button>
+				</form>
+			</section>
+			<section id="view-screen" hidden>
+				<h2>Просмотр сеанса</h2>
+				<div id="details"></div>
+			</section>
+		</main>
+		<footer>Вариант 6. Лабораторные 6а, 6б и 7.</footer>
+	</body>
+</html>

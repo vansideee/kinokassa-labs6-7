@@ -1,0 +1,29 @@
+body {
+	font-family: Arial, sans-serif;
+	margin: 20px;
+}
+header, footer {
+	text-align: center;
+}
+main {
+	max-width: 850px;
+	margin: auto;
+}
+label {
+	display: block;
+	margin-top: 10px;
+}
+input, select {
+	max-width: 100%;
+}
+article {
+	border: 1px solid gray;
+	padding: 10px;
+	margin: 10px 0;
+}
+button {
+	margin: 5px;
+}
+#message {
+	color: #8b1717;
+}
