@@ -14,7 +14,7 @@ const Kino = (() => {
 		view.list(all.slice(0, limit), all.length, user);
 	}
 	function finish(ok) {
-		if (!ok) { view.message('Проверьте поля, ID и пересечение сеансов.'); return false; }
+		if (!ok) { view.message('Проверьте ID сеанса и разрешённые для изменения поля.'); return false; }
 		try { model.save(); view.message('Сохранено.'); }
 		catch (error) { view.message('Изменения есть в памяти, но сохранить их не удалось.'); }
 		render();
@@ -107,7 +107,6 @@ const Kino = (() => {
 	return {
 		getObjs: (...args) => model.getObjs(...args),
 		getObj: id => model.getObj(id),
-		validateObj: object => model.validateObj(object),
 		addObj, editObj, removeObj, setUser,
 		filter: filterObjs,
 		showObj: id => view.details(model.getObj(id))

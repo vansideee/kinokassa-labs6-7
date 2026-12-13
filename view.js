@@ -1,5 +1,8 @@
 // ЛР6б: представление создаёт и изменяет элементы HTML через DOM.
 class View {
+	// Подготавливает списки полей для поиска и сортировки.
+	/* Пример: new View(model.fields)
+	   В списках появится: <option value="price">Цена</option> и остальные поля. */
 	constructor(fields) {
 		this.fields = fields;
 		this.names = ['ID', 'Описание', 'Создан', 'Автор', 'Фото', 'Фильм', 'Кинотеатр', 'Зал', 'Начало', 'Длительность', 'Цена', 'Акция'];
@@ -7,18 +10,28 @@ class View {
 			fields.forEach((field, i) => document.getElementById(id).add(new Option(this.names[i], field)));
 		}
 	}
+	// Показывает нужный экран, скрывая остальные.
+	/* Пример: view.show('edit-screen'); — на сайте видна форма добавления/изменения. */
 	show(id) {
 		document.querySelectorAll('main section').forEach(section => section.hidden = section.id !== id);
 	}
+	// Выводит сообщение на странице.
+	/* Пример: view.message('Сохранено'); — в блоке message появится текст «Сохранено». */
 	message(text) {
 		document.getElementById('message').textContent = text;
 	}
+	// Создаёт элемент с текстом внутри родителя.
+	/* Пример: this._text(card, 'h3', 'Грани орбиты');
+	   Внутри card появится: <h3>Грани орбиты</h3> */
 	_text(parent, tag, text) {
 		const element = document.createElement(tag);
 		element.textContent = text;
 		parent.append(element);
 		return element;
 	}
+	// Показывает карточки, счётчик и кнопки пользователя.
+	/* Пример: view.list(model.getObjs(), 20, 'Иван');
+	   На сайте: имя «Иван», первые 10 карточек, «Показано 10 из 20» и кнопки изменения. */
 	list(objects, total, user) {
 		document.getElementById('user').textContent = user || 'Гость';
 		document.getElementById('login-button').hidden = !!user;
@@ -42,6 +55,9 @@ class View {
 		document.getElementById('count').textContent = 'Показано ' + objects.length + ' из ' + total;
 		document.getElementById('more-button').hidden = objects.length >= total;
 	}
+	// Показывает все поля одного сеанса.
+	/* Пример: view.details(model.getObj('1'));
+	   Откроется просмотр сеанса №1: «ID: 1», «Фильм: Фильм 1» и остальные данные. */
 	details(object) {
 		const block = document.getElementById('details');
 		block.textContent = '';
@@ -52,6 +68,9 @@ class View {
 		});
 		this.show('view-screen');
 	}
+	// Открывает форму: с данными для изменения или начальную для добавления.
+	/* Пример: view.edit(model.getObj('1')); — форма заполнена данными сеанса №1.
+	   Пример: view.edit(); — форма добавления со значениями по умолчанию. */
 	edit(object) {
 		const form = document.getElementById('edit-form');
 		form.reset();
